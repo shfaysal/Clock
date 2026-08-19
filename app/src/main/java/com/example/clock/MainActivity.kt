@@ -17,7 +17,9 @@ import com.example.clock.ui.stopwatch.StopwatchScreen
 import com.example.clock.ui.theme.ClockTheme
 import com.example.clock.ui.timer.TimerScreen
 import com.example.clock.ui.worldclock.WorldClockScreen
+import dagger.hilt.android.AndroidEntryPoint
 
+@AndroidEntryPoint
 class MainActivity : ComponentActivity() {
     private val alarmViewModel: AlarmViewModel by viewModels()
 

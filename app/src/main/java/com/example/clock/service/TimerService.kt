@@ -14,7 +14,9 @@ import android.os.IBinder
 import androidx.core.app.NotificationCompat
 import com.example.clock.MainActivity
 import com.example.clock.R
+import dagger.hilt.android.AndroidEntryPoint
 
+@AndroidEntryPoint
 class TimerService : Service() {
     private var mediaPlayer: MediaPlayer? = null
 

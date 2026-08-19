@@ -1,16 +1,19 @@
 package com.example.clock.ui
 
-import android.app.Application
-import androidx.lifecycle.AndroidViewModel
+import androidx.lifecycle.ViewModel
 import com.example.clock.data.Alarm
 import com.example.clock.data.AlarmRepository
 import com.example.clock.data.ChallengeType
+import dagger.hilt.android.lifecycle.HiltViewModel
+import javax.inject.Inject
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 
-class AlarmViewModel(application: Application) : AndroidViewModel(application) {
-    private val repository = AlarmRepository(application)
+@HiltViewModel
+class AlarmViewModel @Inject constructor(
+    private val repository: AlarmRepository
+) : ViewModel() {
 
     val alarms: StateFlow<List<Alarm>> = repository.alarms
 

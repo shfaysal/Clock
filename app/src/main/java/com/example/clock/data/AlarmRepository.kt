@@ -3,15 +3,19 @@ package com.example.clock.data
 import android.content.Context
 import android.content.SharedPreferences
 import com.example.clock.alarm.AlarmScheduler
+import dagger.hilt.android.qualifiers.ApplicationContext
+import javax.inject.Inject
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import org.json.JSONArray
 import org.json.JSONObject
 
-class AlarmRepository(private val context: Context) {
+class AlarmRepository @Inject constructor(
+    @ApplicationContext private val context: Context,
+    private val scheduler: AlarmScheduler
+) {
     private val prefs: SharedPreferences = context.getSharedPreferences(PREFS_NAME, Context.MODE_PRIVATE)
-    private val scheduler = AlarmScheduler(context)
 
     private val _alarms = MutableStateFlow<List<Alarm>>(emptyList())
     val alarms: StateFlow<List<Alarm>> = _alarms.asStateFlow()

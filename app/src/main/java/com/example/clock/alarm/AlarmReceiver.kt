@@ -7,7 +7,9 @@ import android.os.Build
 import com.example.clock.data.ChallengeType
 import com.example.clock.service.AlarmService
 import com.example.clock.ui.AlarmRingingActivity
+import dagger.hilt.android.AndroidEntryPoint
 
+@AndroidEntryPoint
 class AlarmReceiver : BroadcastReceiver() {
     override fun onReceive(context: Context, intent: Intent) {
         if (intent.action == AlarmScheduler.ACTION_TRIGGER_ALARM) {

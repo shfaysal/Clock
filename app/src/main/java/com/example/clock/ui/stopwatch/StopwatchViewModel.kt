@@ -3,6 +3,8 @@ package com.example.clock.ui.stopwatch
 import android.os.SystemClock
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
+import dagger.hilt.android.lifecycle.HiltViewModel
+import javax.inject.Inject
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
@@ -28,7 +30,8 @@ data class LapRecord(
     }
 }
 
-class StopwatchViewModel : ViewModel() {
+@HiltViewModel
+class StopwatchViewModel @Inject constructor() : ViewModel() {
     private val _elapsedMillis = MutableStateFlow(0L)
     val elapsedMillis: StateFlow<Long> = _elapsedMillis.asStateFlow()
 

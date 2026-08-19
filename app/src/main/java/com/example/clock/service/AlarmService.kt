@@ -21,13 +21,19 @@ import com.example.clock.alarm.AlarmScheduler
 import com.example.clock.data.AlarmRepository
 import com.example.clock.data.ChallengeType
 import com.example.clock.ui.AlarmRingingActivity
+import dagger.hilt.android.AndroidEntryPoint
+import javax.inject.Inject
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 
+@AndroidEntryPoint
 class AlarmService : Service() {
+    @Inject lateinit var repository: AlarmRepository
+    @Inject lateinit var scheduler: AlarmScheduler
+
     private var mediaPlayer: MediaPlayer? = null
     private var vibrator: Vibrator? = null
     private var crescendoJob: Job? = null
@@ -73,7 +79,6 @@ class AlarmService : Service() {
 
     private fun handleDismiss(alarmId: Long) {
         if (alarmId != -1L) {
-            val repository = AlarmRepository(applicationContext)
             val alarm = repository.getAlarmById(alarmId)
             if (alarm != null && alarm.daysOfWeek.isEmpty()) {
                 repository.toggleAlarm(alarmId, false)
@@ -88,7 +93,6 @@ class AlarmService : Service() {
         vibrate: Boolean,
         snoozeMinutes: Int
     ) {
-        val scheduler = AlarmScheduler(applicationContext)
         scheduler.scheduleSnooze(alarmId, label, soundUri, vibrate, snoozeMinutes)
     }
 

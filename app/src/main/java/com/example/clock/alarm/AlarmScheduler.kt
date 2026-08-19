@@ -7,8 +7,12 @@ import android.content.Intent
 import android.os.Build
 import com.example.clock.data.Alarm
 import com.example.clock.data.ChallengeType
+import dagger.hilt.android.qualifiers.ApplicationContext
+import javax.inject.Inject
 
-class AlarmScheduler(private val context: Context) {
+class AlarmScheduler @Inject constructor(
+    @ApplicationContext private val context: Context
+) {
     private val alarmManager: AlarmManager =
         context.getSystemService(Context.ALARM_SERVICE) as AlarmManager
 
